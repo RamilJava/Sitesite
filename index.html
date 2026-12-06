@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>HTML Quiz</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f3f0ff;
+        padding: 30px;
+    }
+
+    .quiz {
+        background: white;
+        max-width: 450px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .answer {
+        display: block;
+        margin: 12px 0;
+        padding: 12px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* Выбранный ответ подсвечивается */
+    .answer:has(input:checked) {
+        background: #dbeafe;
+    }
+
+    /* Сначала скрываем результат */
+    .result, .hint {
+        display: none;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 8px;
+    }
+
+    /* Неверные ответы */
+    .quiz:has(#wrong1:checked) .wrong,
+    .quiz:has(#wrong2:checked) .wrong {
+        display: block;
+        background: #fee2e2;
+    }
+
+    /* Правильный ответ */
+    .quiz:has(#correct:checked) .correct {
+        display: block;
+        background: #dcfce7;
+    }
+
+    /* Показываем подсказку */
+    #show-hint:checked ~ .hint {
+        display: block;
+        background: #fef3c7;
+    }
+
+    details {
+        margin-top: 20px;
+        padding: 12px;
+        background: #f1f5f9;
+        border-radius: 8px;
+    }
+
+    summary {
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz">
+
+    <h1>HTML QUIZ</h1>
+
+    <h3>Какой тег создаёт ссылку?</h3>
+
+    <!-- Все radio в одной группе -->
+    <label class="answer">
+        <input type="radio" id="wrong1" name="answer">
+        &lt;div&gt;
+    </label>
+
+    <label class="answer">
+        <input type="radio" id="correct" name="answer">
+        &lt;a&gt;
+    </label>
+
+    <label class="answer">
+        <input type="radio" id="wrong2" name="answer">
+        &lt;p&gt;
+    </label>
+
+    <!-- Результат зависит от выбранного ответа -->
+    <div class="result correct">
+        ✅ Правильно! Тег a создаёт ссылку.
+    </div>
+
+    <div class="result wrong">
+        ❌ Неправильно, попробуй ещё раз.
+    </div>
+
+    <hr>
+
+    <!-- Checkbox раскрывает подсказку -->
+    <input type="checkbox" id="show-hint">
+    <label for="show-hint">Показать подсказку</label>
+
+    <div class="hint">
+        Этот тег использует атрибут href.
+    </div>
+
+    <!-- Встроенное раскрытие HTML -->
+    <details>
+        <summary>Почему правильный ответ &lt;a&gt;?</summary>
+        <p>
+            Тег &lt;a&gt; создаёт гиперссылку.
+            Атрибут href указывает адрес перехода.
+        </p>
+    </details>
+
+</div>
+
+</body>
+</html>
